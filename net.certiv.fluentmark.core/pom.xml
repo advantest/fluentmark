@@ -18,7 +18,7 @@
 	<description>Markdown parser and converter</description>
 	
 	<properties>
-		<markdown-core-version>1.0.12-20260811-1549</markdown-core-version>
+		<markdown-core-version>1.1.0-20261215-1309</markdown-core-version>
 		<sass-version>1.85.1</sass-version>
 	</properties>
 	
@@ -57,11 +57,21 @@
 			<artifactId>markdown-core</artifactId>
 			<version>${markdown-core-version}</version>
 			<exclusions>
-				<!-- We exclude the PlantUML library dependency in order to replace it with
-					 an EPL-licensed version coming from an Eclipse plug-in. -->
+				<!-- We exclude the PlantUML library dependency in order to use the EPL-licensed version
+					 coming from the PlantUML library Eclipse plug-in, which users can update independently. -->
 				<exclusion>
 					<groupId>net.sourceforge.plantuml</groupId>
-					<artifactId>plantuml</artifactId>
+					<artifactId>plantuml-epl</artifactId>
+				</exclusion>
+				<!-- Guava comes from the com.google.guava Eclipse plug-in (see MANIFEST.MF). -->
+				<exclusion>
+					<groupId>com.google.guava</groupId>
+					<artifactId>guava</artifactId>
+				</exclusion>
+				<!-- The SLF4J API is to be provided by the slf4j.api Eclipse plug-in from the target platform. -->
+				<exclusion>
+					<groupId>org.slf4j</groupId>
+					<artifactId>slf4j-api</artifactId>
 				</exclusion>
 			</exclusions> 
 		</dependency>
