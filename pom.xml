@@ -141,6 +141,20 @@
 						<include>**/*Test.java</include>
 						<include>**/*IT.java</include>
 					</includes>
+					<bundleStartLevel>
+						<!-- SPI Fly has to run and slf4j.simple has to be started before the first SLF4J logger is
+						     created, otherwise slf4j.api finds no provider and falls back to the NOP logger -->
+						<bundle>
+							<id>org.apache.aries.spifly.dynamic.bundle</id>
+							<level>2</level>
+							<autoStart>true</autoStart>
+						</bundle>
+						<bundle>
+							<id>slf4j.simple</id>
+							<level>3</level>
+							<autoStart>true</autoStart>
+						</bundle>
+					</bundleStartLevel>
 				</configuration>
 			</plugin>
 			
