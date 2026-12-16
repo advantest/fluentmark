@@ -194,7 +194,7 @@
         <setEntry value="org.osgi.util.promise@default:default"/>
         <setEntry value="org.tukaani.xz@default:default"/>
         <setEntry value="slf4j.api@default:default"/>
-        <setEntry value="slf4j.simple@default:default"/>
+        <setEntry value="slf4j.simple@3:true"/>
     </setAttribute>
     <setAttribute key="selected_workspace_bundles">
         <setEntry value="net.certiv.fluentmark.core@default:default"/>
