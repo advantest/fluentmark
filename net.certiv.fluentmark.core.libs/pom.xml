@@ -16,10 +16,10 @@
 
 	<name>FluentMark core libraries</name>
 	<description>
-		Copies the Java libraries embedded in the FluentMark core plug-in to its lib folder.
-		This is a plain Maven module (no Tycho packaging), so that its dependencies are exactly the declared
-		dependencies and their transitive dependencies, without any bundles from the Eclipse target platform.
-		Its own jar is empty and not used anywhere.
+		Copies the Java libraries embedded in the FluentMark core plug-in to its lib folder and checks the core
+		plug-in's references to them. This is a plain Maven module (no Tycho packaging), so that its dependencies
+		are exactly the declared dependencies and their transitive dependencies, without any bundles from the
+		Eclipse target platform. Its own jar only contains the check and is not used anywhere.
 	</description>
 
 	<properties>
@@ -142,6 +142,30 @@
 							<outputDirectory>${core.lib.directory}</outputDirectory>
 							<includeScope>runtime</includeScope>
 							<stripVersion>false</stripVersion>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- Fail the build if the jars in lib/ do not match the references in the core plug-in's
+			     META-INF/MANIFEST.MF (Bundle-ClassPath), .classpath, and build.properties -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.6.3</version>
+				<executions>
+					<execution>
+						<id>check-core-lib-references</id>
+						<phase>generate-resources</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>${java.home}/bin/java</executable>
+							<arguments>
+								<argument>${project.basedir}/src/main/java/CheckCoreLibReferences.java</argument>
+								<argument>${project.basedir}/../net.certiv.fluentmark.core</argument>
+							</arguments>
 						</configuration>
 					</execution>
 				</executions>
