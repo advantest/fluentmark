@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>net.certiv.fluentmark</groupId>
+		<artifactId>fluentmark</artifactId>
+		<version>${releaseVersion}${qualifier}</version>
+		<relativePath>../pom.xml</relativePath>
+	</parent>
+
+	<artifactId>net.certiv.fluentmark.core.libs</artifactId>
+	<packaging>jar</packaging>
+
+	<name>FluentMark core libraries</name>
+	<description>
+		Copies the Java libraries embedded in the FluentMark core plug-in to its lib folder.
+		This is a plain Maven module (no Tycho packaging), so that its dependencies are exactly the declared
+		dependencies and their transitive dependencies, without any bundles from the Eclipse target platform.
+		Its own jar is empty and not used anywhere.
+	</description>
+
+	<properties>
+		<markdown-core-version>1.1.0-20261215-1309</markdown-core-version>
+		<core.lib.directory>${project.basedir}/../net.certiv.fluentmark.core/lib</core.lib.directory>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>github-packages-flexmark</id>
+			<url>https://maven.pkg.github.com/advantest/flexmark-java</url>
+		</repository>
+		<repository>
+			<id>github-packages-flexmark-extensions</id>
+			<url>https://maven.pkg.github.com/advantest/flexmark-extensions</url>
+		</repository>
+		<repository>
+			<id>github-packages-markdown-core</id>
+			<url>https://maven.pkg.github.com/advantest/markdown-core</url>
+		</repository>
+	</repositories>
+
+	<dependencies>
+
+		<dependency>
+			<groupId>org.antlr</groupId>
+			<artifactId>antlr4-runtime</artifactId>
+			<version>4.7.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.antlr</groupId>
+			<artifactId>ST4</artifactId>
+			<version>4.0.8</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.antlr</groupId>
+			<artifactId>antlr-runtime</artifactId>
+			<version>3.5.2</version>
+		</dependency>
+
+		<!-- needed for DOT -->
+		<dependency>
+			<groupId>com.github.rjeschke</groupId>
+			<artifactId>txtmark</artifactId>
+			<version>0.13</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.advantest.markdown</groupId>
+			<artifactId>markdown-core</artifactId>
+			<version>${markdown-core-version}</version>
+			<exclusions>
+				<!-- We exclude the PlantUML library dependency in order to use the EPL-licensed version
+					 coming from the PlantUML library Eclipse plug-in, which users can update independently. -->
+				<exclusion>
+					<groupId>net.sourceforge.plantuml</groupId>
+					<artifactId>plantuml-epl</artifactId>
+				</exclusion>
+				<!-- Guava comes from the com.google.guava Eclipse plug-in (see core's MANIFEST.MF). -->
+				<exclusion>
+					<groupId>com.google.guava</groupId>
+					<artifactId>guava</artifactId>
+				</exclusion>
+				<!-- The SLF4J API is to be provided by the slf4j.api Eclipse plug-in from the target platform. -->
+				<exclusion>
+					<groupId>org.slf4j</groupId>
+					<artifactId>slf4j-api</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+
+			<plugin>
+				<artifactId>maven-clean-plugin</artifactId>
+				<version>3.5.0</version>
+				<configuration>
+					<filesets>
+						<fileset>
+							<directory>${core.lib.directory}</directory>
+							<includes>
+								<include>**/*</include>
+							</includes>
+							<followSymlinks>false</followSymlinks>
+						</fileset>
+					</filesets>
+				</configuration>
+				<executions>
+					<!-- Always start with an empty lib folder, so that no outdated jars remain in there -->
+					<execution>
+						<id>clean-core-lib</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>clean</goal>
+						</goals>
+						<configuration>
+							<excludeDefaultDirectories>true</excludeDefaultDirectories>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<version>3.10.0</version>
+				<executions>
+					<execution>
+						<id>copy-core-lib</id>
+						<phase>generate-resources</phase>
+						<goals>
+							<goal>copy-dependencies</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${core.lib.directory}</outputDirectory>
+							<includeScope>runtime</includeScope>
+							<stripVersion>false</stripVersion>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>

@@ -18,65 +18,8 @@
 	<description>Markdown parser and converter</description>
 	
 	<properties>
-		<markdown-core-version>1.1.0-20261215-1309</markdown-core-version>
 		<sass-version>1.85.1</sass-version>
 	</properties>
-	
-	<repositories>
-		<repository>
-			<id>github-packages-flexmark</id>
-			<url>https://maven.pkg.github.com/advantest/flexmark-java</url>
-		</repository>
-		<repository>
-			<id>github-packages-flexmark-extensions</id>
-			<url>https://maven.pkg.github.com/advantest/flexmark-extensions</url>
-		</repository>
-		<repository>
-			<id>github-packages-markdown-core</id>
-			<url>https://maven.pkg.github.com/advantest/markdown-core</url>
-		</repository>
-	</repositories>
-
-	<dependencies>
-
-		<dependency>
-			<groupId>org.antlr</groupId>
-			<artifactId>antlr4-runtime</artifactId>
-			<version>4.7.1</version>
-		</dependency>
-
-		<!-- needed for DOT -->
-		<dependency>
-			<groupId>com.github.rjeschke</groupId>
-			<artifactId>txtmark</artifactId>
-			<version>0.13</version>
-		</dependency>
-
-		<dependency>
-			<groupId>com.advantest.markdown</groupId>
-			<artifactId>markdown-core</artifactId>
-			<version>${markdown-core-version}</version>
-			<exclusions>
-				<!-- We exclude the PlantUML library dependency in order to use the EPL-licensed version
-					 coming from the PlantUML library Eclipse plug-in, which users can update independently. -->
-				<exclusion>
-					<groupId>net.sourceforge.plantuml</groupId>
-					<artifactId>plantuml-epl</artifactId>
-				</exclusion>
-				<!-- Guava comes from the com.google.guava Eclipse plug-in (see MANIFEST.MF). -->
-				<exclusion>
-					<groupId>com.google.guava</groupId>
-					<artifactId>guava</artifactId>
-				</exclusion>
-				<!-- The SLF4J API is to be provided by the slf4j.api Eclipse plug-in from the target platform. -->
-				<exclusion>
-					<groupId>org.slf4j</groupId>
-					<artifactId>slf4j-api</artifactId>
-				</exclusion>
-			</exclusions> 
-		</dependency>
-
-	</dependencies>
 
 	<build>
 		<plugins>
@@ -86,13 +29,6 @@
 				<version>3.5.0</version>
 				<configuration>
 					<filesets>
-						<fileset>
-							<directory>${project.basedir}/lib</directory>
-							<includes>
-								<include>**/*</include>
-							</includes>
-							<followSymlinks>false</followSymlinks>
-						</fileset>
 						<fileset>
 							<directory>${project.basedir}/resources/js</directory>
 							<includes>
@@ -104,92 +40,6 @@
 				</configuration>
 			</plugin>
 
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-dependency-plugin</artifactId>
-				<version>3.10.0</version>
-				<executions>
-
-					<execution>
-						<id>copy</id>
-						<phase>initialize</phase>
-						<goals>
-							<goal>copy</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-
-								<artifactItem>
-									<groupId>org.antlr</groupId>
-									<artifactId>antlr4-runtime</artifactId>
-									<version>4.7.1</version>
-									<type>jar</type>
-									<overWrite>true</overWrite>
-								</artifactItem>
-
-								<artifactItem>
-									<groupId>org.antlr</groupId>
-									<artifactId>ST4</artifactId>
-									<version>4.0.8</version>
-									<type>jar</type>
-									<overWrite>true</overWrite>
-								</artifactItem>
-
-								<artifactItem>
-									<groupId>org.antlr</groupId>
-									<artifactId>antlr-runtime</artifactId>
-									<version>3.5.2</version>
-									<type>jar</type>
-									<overWrite>true</overWrite>
-								</artifactItem>
-
-								<artifactItem>
-									<groupId>com.github.rjeschke</groupId>
-									<artifactId>txtmark</artifactId>
-									<version>0.13</version>
-									<type>jar</type>
-									<overWrite>true</overWrite>
-								</artifactItem>
-
-							</artifactItems>
-
-							<outputDirectory>lib</outputDirectory>
-							<stripVersion>false</stripVersion>
-							<overWriteReleases>true</overWriteReleases>
-							<overWriteSnapshots>true</overWriteSnapshots>
-						</configuration>
-					</execution>
-
-					<execution>
-						<id>copy-markdown-core</id>
-						<phase>initialize</phase>
-						<goals>
-							<goal>copy</goal>
-							<goal>copy-dependencies</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-
-								<artifactItem>
-									<groupId>com.advantest.markdown</groupId>
-									<artifactId>markdown-core</artifactId>
-									<version>${markdown-core-version}</version>
-									<type>jar</type>
-									<overWrite>true</overWrite>
-								</artifactItem>
-
-							</artifactItems>
-
-							<outputDirectory>lib</outputDirectory>
-							<stripVersion>false</stripVersion>
-							<overWriteReleases>true</overWriteReleases>
-							<overWriteSnapshots>true</overWriteSnapshots>
-						</configuration>
-					</execution>
-
-				</executions>
-			</plugin>
-			
 			<plugin>
 				<groupId>com.googlecode.maven-download-plugin</groupId>
 				<artifactId>download-maven-plugin</artifactId>

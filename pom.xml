@@ -35,6 +35,9 @@
 
 	<modules>
 		<module>target-platform/2025-12</module>
+		<!-- Copies the libraries to net.certiv.fluentmark.core/lib, so it has to be built before the core.
+		     Maven keeps this declaration order for modules that do not depend on each other. -->
+		<module>net.certiv.fluentmark.core.libs</module>
 		<module>net.certiv.fluentmark.core</module>
 		<module>net.certiv.fluentmark.ui</module>
 		<module>net.certiv.fluentmark.feature</module>
